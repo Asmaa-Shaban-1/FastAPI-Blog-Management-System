@@ -1,0 +1,26 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_NAME: Blog Management System
+      DATABASE_URL: sqlite:////app/data/blog.db
+      SECRET_KEY: change-this-secret-in-production
+      REDIS_URL: redis://redis:6379/0
+      CACHE_BACKEND: redis
+      LOG_FILE: /app/logs/app.log
+    volumes:
+      - blog_data:/app/data
+      - blog_logs:/app/logs
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  blog_data:
+  blog_logs:

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monitoring Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css?v=3" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Monitoring Dashboard</h1>
+        <p>Request counts, response times, error rate, logs, and health</p>
+      </div>
+      <nav>
+        <a href="/">Back to Blog</a>
+        <a href="/docs">API Docs</a>
+      </nav>
+    </header>
+
+    <main class="dashboard">
+      <section class="panel">
+        <form id="dashboardLogin" class="inline-form">
+          <input id="dashboardUsername" placeholder="Admin username" required />
+          <input id="dashboardPassword" type="password" placeholder="Password" required />
+          <button class="primary" type="submit">Login</button>
+        </form>
+        <div class="nav-actions">
+          <a class="button-link" href="/">Back to Blog</a>
+          <a class="button-link" href="/docs">Open API Docs</a>
+        </div>
+      </section>
+
+      <section class="metric-grid" id="healthCards"></section>
+      <section class="panel">
+        <h2>Registered Users</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Role</th>
+                <th>New Password</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="userRows"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Routes</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Route</th>
+                <th>Requests</th>
+                <th>Avg ms</th>
+              </tr>
+            </thead>
+            <tbody id="routeRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel split">
+        <div>
+          <h2>Recent Errors</h2>
+          <pre id="errorLog"></pre>
+        </div>
+        <div>
+          <h2>Recent Logs</h2>
+          <pre id="recentLog"></pre>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/static/dashboard.js?v=5"></script>
+  </body>
+</html>

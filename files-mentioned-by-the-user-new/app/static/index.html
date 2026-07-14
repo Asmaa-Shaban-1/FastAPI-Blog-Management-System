@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blog Management System</title>
+    <link rel="stylesheet" href="/static/styles.css?v=3" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Blog Management System</h1>
+        <p id="sessionLabel">Signed out</p>
+      </div>
+      <nav>
+        <a href="/docs">API</a>
+        <a href="/dashboard">Dashboard</a>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="panel auth-panel">
+        <div class="tabs" role="tablist">
+          <button class="tab active" id="loginTab" type="button">Login</button>
+          <button class="tab" id="registerTab" type="button">Register</button>
+        </div>
+
+        <form id="authForm" class="stack">
+          <input id="username" autocomplete="username" placeholder="Username" minlength="3" required />
+          <input id="password" autocomplete="current-password" type="password" placeholder="Password" minlength="6" required />
+          <select id="role">
+            <option value="reader">Reader</option>
+            <option value="author">Author</option>
+            <option value="admin">Admin</option>
+          </select>
+          <button class="primary" type="submit" id="authButton">Login</button>
+          <button class="ghost" type="button" id="logoutButton">Logout</button>
+        </form>
+      </section>
+
+      <section class="workbench">
+        <div class="toolbar">
+          <input id="search" placeholder="Search posts" />
+          <button id="refreshPosts" type="button">Refresh</button>
+        </div>
+
+        <form id="postForm" class="editor">
+          <input id="postId" type="hidden" />
+          <input id="postTitle" placeholder="Post title" minlength="3" maxlength="160" required />
+          <textarea id="postContent" placeholder="Write the post content" rows="7" required></textarea>
+          <div class="actions">
+            <button class="primary" type="submit">Save Post</button>
+            <button class="ghost" type="button" id="clearPost">Clear</button>
+          </div>
+        </form>
+
+        <section id="posts" class="post-list" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/static/app.js?v=3"></script>
+  </body>
+</html>
